@@ -11,11 +11,99 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="TerraEvo: Skill-Guided Self-Evolution of Earth Observation VLMs">
 <meta property="og:description" content="A Proposer and a Solver co-evolve from unlabeled Earth observation imagery without human annotation or an external judge.">
-<meta property="og:image" content="assets/figures/teaser.jpg">
+<meta property="og:image" content="assets/IntroFigure.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="assets/figures/teaser.jpg">
+<meta name="twitter:image" content="assets/IntroFigure.png">
 <meta name="twitter:image:alt" content="Comparison of existing self-evolving VLMs and TerraEvo">
-<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{
+  --ink:#16202a; --muted:#5b6773; --line:#dfe6ee; --bg:#f3f7fc; --soft:#eaf1fa; --panel:#ffffff;
+  --accent:#1f4fd8; --accent2:#0d9488; --warm:#c2410c;
+  --max:1040px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:linear-gradient(180deg,#eef4fc 0,#f6f9fd 420px,#f3f7fc 100%);color:var(--ink);
+  font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.skip{position:absolute;left:-999px;top:0;background:#000;color:#fff;padding:8px 12px;z-index:100}
+.skip:focus{left:8px;top:8px}
+
+nav.top{position:sticky;top:0;z-index:50;background:rgba(243,247,252,.93);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+nav.top ul{max-width:var(--max);margin:0 auto;padding:0 20px;display:flex;gap:4px;list-style:none;
+  overflow-x:auto;white-space:nowrap}
+nav.top a{display:block;padding:14px 12px;color:var(--muted);font-size:14.5px;font-weight:500;border-bottom:2px solid transparent}
+nav.top a:hover{color:var(--ink);text-decoration:none}
+nav.top a.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{max-width:var(--max);margin:0 auto;padding:0 20px 80px}
+header.hero{text-align:center;padding:56px 0 24px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+h1 .brand{color:var(--accent)}
+.subtitle{font-size:clamp(17px,2.2vw,22px);color:var(--muted);margin:0 0 22px;font-weight:500}
+.authors{font-size:18px;margin:0 0 4px}
+.authors sup,.affil sup{font-size:.7em}
+.affil{color:var(--muted);font-size:15.5px;margin:0 0 20px}
+.note-anon{display:inline-block;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;
+  font-size:13.5px;padding:4px 10px;border-radius:999px;margin-bottom:18px}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;
+  background:#16202a;color:#fff;font-weight:600;font-size:15px;border:0}
+.btn:hover{background:#2a3744;text-decoration:none}
+.btn.soon{background:#e3ebf5;color:#6b7785;cursor:default;pointer-events:none}
+.btn small{font-weight:500;opacity:.8}
+
+section{padding:44px 0 6px;border-top:1px solid var(--line);margin-top:34px}
+section:first-of-type{border-top:0;margin-top:0}
+h2{font-size:28px;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:19px;margin:26px 0 8px}
+p{margin:0 0 14px}
+.lead{font-size:18.5px;color:#26323d}
+.abstract{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:6px 0 0}
+.abstract h2{font-size:21px;margin-bottom:8px}
+
+figure{margin:22px 0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(22,32,42,.05)}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;font-style:italic}
+figcaption b{font-style:normal;color:var(--ink)}
+
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:18px 0}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--panel);box-shadow:0 1px 2px rgba(22,32,42,.04)}
+.card .num{display:inline-block;font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.06em;margin-bottom:4px}
+.card h3{margin:0 0 6px;font-size:17.5px}
+.card p{margin:0;font-size:15.5px;color:#33414d}
+.stat{font-size:34px;font-weight:700;letter-spacing:-.02em;color:var(--accent);line-height:1.1}
+.stat small{display:block;font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:6px}
+
+.tablewrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:560px}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:#e6eef8;font-weight:600;position:sticky;top:0}
+tr.group td{background:#f4f8fc;font-weight:600;color:var(--muted);text-align:left;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+tr.ours td{background:#e4eeff;font-weight:700}
+tr:last-child td{border-bottom:0}
+.tcap{font-size:15px;margin:22px 0 6px}
+.tcap b{color:var(--ink)}
+.tnote{font-size:14px;color:var(--muted);margin-top:-6px}
+
+ol.steps{padding-left:22px}
+ol.steps li{margin-bottom:8px}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.eq{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0 16px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;overflow-x:auto}
+
+.bib{position:relative}
+pre{background:#0f1720;color:#e6edf3;border-radius:12px;padding:18px 20px;overflow-x:auto;font-size:13.5px;line-height:1.55;margin:0}
+.copy{position:absolute;right:10px;top:10px;background:#243241;color:#e6edf3;border:1px solid #3a4b5c;
+  border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer}
+.copy:hover{background:#2f4153}
+footer{max-width:var(--max);margin:0 auto;padding:24px 20px 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:640px){body{font-size:16px}section{padding-top:34px}.abstract{padding:18px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,7 +139,7 @@
   </div>
 
   <figure>
-    <img src="assets/figures/teaser.jpg" alt="Left: existing self-evolving VLMs, where self-generated questions can be ungrounded, collapse to a narrow set of skills and forget earlier skills. Right: TerraEvo, with Socratic dialogue, quality checks, skill balancing and knowledge preservation.">
+    <img src="assets/IntroFigure.png" alt="Left: existing self-evolving VLMs, where self-generated questions can be ungrounded, collapse to a narrow set of skills and forget earlier skills. Right: TerraEvo, with Socratic dialogue, quality checks, skill balancing and knowledge preservation.">
     <figcaption><b>Existing self-evolving VLMs vs. TerraEvo.</b> Unconstrained self-evolution risks ungrounded questions, limited skill diversity and skill forgetting. TerraEvo combines Socratic dialogue, skill balancing, quality supervision and knowledge preservation.</figcaption>
   </figure>
 
@@ -81,7 +169,7 @@
   <h2>Method</h2>
   <p>A Proposer and a Solver share one VLM backbone with separate LoRA adapters. At each step TerraEvo samples an unlabeled image, picks the most under-represented skill, and runs a multi-turn dialogue. The question with the highest reward is selected, and its sampled Solver responses are scored and used for training.</p>
   <figure>
-    <img src="assets/figures/framework.jpg" alt="TerraEvo framework: multi-turn Socratic dialogue between Proposer and Solver, skill balancing, quality supervision, Solver learning and knowledge preservation.">
+    <img src="assets/main_framework.png" alt="TerraEvo framework: multi-turn Socratic dialogue between Proposer and Solver, skill balancing, quality supervision, Solver learning and knowledge preservation.">
     <figcaption><b>Overview of TerraEvo.</b> The Proposer reward favors challenging, diverse and valid questions. The Solver is trained with a composite reward that combines answer agreement, trajectory agreement and reasoning quality. Skill-adaptive KL and skill-balanced replay support knowledge preservation.</figcaption>
   </figure>
 </section>
@@ -131,18 +219,18 @@
   <h3>Skill guidance keeps questions diverse</h3>
   <p>Without Proposer-side skill guidance, questions are dominated by counting and GeoBench-VLM accuracy drops from 43.6% to 41.8%. Across steps 400 to 3,000 the mean normalized skill entropy is 0.727 for the generic Proposer and 0.937 for TerraEvo.</p>
   <figure>
-    <img src="assets/figures/skill_distribution.jpg" alt="Rolling-window skill share for a generic Proposer and for TerraEvo, and normalized skill entropy over training.">
+    <img src="assets/skill_distribution.jpg" alt="Rolling-window skill share for a generic Proposer and for TerraEvo, and normalized skill entropy over training.">
     <figcaption><b>Skill distribution and diversity.</b> (a) and (b) show skill proportions in a rolling window. (c) compares normalized skill entropy, where higher values mean more even coverage.</figcaption>
   </figure>
 
   <h3>Solver-conditioned follow-ups clarify the question</h3>
   <p>With feedback from the Solver, each follow-up digs into the object or count that caused disagreement. Without it, questions drift to other objects and attributes, and the first ambiguity is never revisited.</p>
   <figure>
-    <img src="assets/figures/socratic_spatial.jpg" alt="Spatial question example with and without Solver-conditioned follow-ups.">
+    <img src="assets/Socrative_example.png" alt="Spatial question example with and without Solver-conditioned follow-ups.">
     <figcaption><b>Spatial relations.</b> With conditioning (left), the Proposer clarifies which parking area the question refers to and checks its position relative to the fields.</figcaption>
   </figure>
   <figure>
-    <img src="assets/figures/socratic_counting.jpg" alt="Counting question example with and without Solver-conditioned follow-ups.">
+    <img src="assets/Socrative_example2.png" alt="Counting question example with and without Solver-conditioned follow-ups.">
     <figcaption><b>Counting.</b> With conditioning (left), follow-ups isolate where the disagreement comes from and reconcile the sub-counts into a corrected total.</figcaption>
   </figure>
 </section>
