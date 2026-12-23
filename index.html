@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TerraEvo: Skill-Guided Self-Evolution of Earth Observation Vision-Language Models</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TerraEvo lets a Proposer and a Solver co-evolve from unlabeled Earth observation imagery, with no human annotation and no external judge.">
+<meta name="theme-color" content="#f3f7fc">
+<!-- TODO: after publishing, replace YOUR-ORG and YOUR-REPO with the real GitHub Pages address. -->
+<link rel="canonical" href="https://YOUR-ORG.github.io/YOUR-REPO/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TerraEvo: Skill-Guided Self-Evolution of Earth Observation VLMs">
+<meta property="og:description" content="A Proposer and a Solver co-evolve from unlabeled Earth observation imagery without human annotation or an external judge.">
+<meta property="og:image" content="assets/figures/teaser.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/figures/teaser.jpg">
+<meta name="twitter:image:alt" content="Comparison of existing self-evolving VLMs and TerraEvo">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="top" aria-label="Sections">
+  <ul>
+    <li><a href="#teaser">Overview</a></li>
+    <li><a href="#highlights">Highlights</a></li>
+    <li><a href="#method">Method</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#analysis">Analysis</a></li>
+    <li><a href="#citation">Citation</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+<header class="hero" id="teaser">
+  <h1><span class="brand">TerraEvo</span>: Skill-Guided Self-Evolution of Earth Observation Vision-Language Models</h1>
+  <p class="subtitle">A Proposer and a Solver co-evolve from unlabeled imagery, with no human annotation and no external judge.</p>
+
+  <p class="authors">Mustansar Fiaz<sup>1</sup>, Hiyam Debary<sup>1</sup>, Paolo Fraccaro<sup>1</sup>, Danda Paudel<sup>2</sup>, Fahad Shahbaz Khan<sup>3,4</sup>, Salman Khan<sup>3,5</sup></p>
+  <p class="affil"><sup>1</sup>IBM Research &nbsp; <sup>2</sup>INSAIT &nbsp; <sup>3</sup>Mohamed bin Zayed University of Artificial Intelligence &nbsp; <sup>4</sup>Link&ouml;ping University &nbsp; <sup>5</sup>Australian National University</p>
+  <span class="note-anon">Accepted at ICLR 2027</span>
+
+  <!-- TODO: replace each "soon" button with a real link when it is ready, for example:
+       <a class="btn" href="https://arxiv.org/abs/XXXX.XXXXX">Paper</a> -->
+  <div class="links">
+    <span class="btn soon">Paper <small>coming soon</small></span>
+    <span class="btn soon">Code <small>coming soon</small></span>
+    <span class="btn soon">Data <small>coming soon</small></span>
+    <span class="btn soon">Models <small>coming soon</small></span>
+  </div>
+
+  <figure>
+    <img src="assets/figures/teaser.jpg" alt="Left: existing self-evolving VLMs, where self-generated questions can be ungrounded, collapse to a narrow set of skills and forget earlier skills. Right: TerraEvo, with Socratic dialogue, quality checks, skill balancing and knowledge preservation.">
+    <figcaption><b>Existing self-evolving VLMs vs. TerraEvo.</b> Unconstrained self-evolution risks ungrounded questions, limited skill diversity and skill forgetting. TerraEvo combines Socratic dialogue, skill balancing, quality supervision and knowledge preservation.</figcaption>
+  </figure>
+
+  <div class="abstract" style="text-align:left">
+    <h2>Abstract</h2>
+    <p>Remote-sensing vision-language models (VLMs) remain heavily dependent on human-annotated supervision, which limits how far they scale across diverse Earth observation (EO) imagery. Self-evolution is a promising alternative, but it is hard to keep self-generated supervision reliable and diverse. We introduce TerraEvo, a self-evolving framework in which Proposer and Solver roles co-evolve from unlabeled EO imagery without additional human annotations or an external judge. At its core, skill-guided Socratic dialogue turns the Solver's answer disagreement into targeted follow-up questions. Quality supervision and adaptive rewards encourage valid, visually grounded questions, while skill balancing, regularization and replay support learning across diverse EO tasks. A composite label-free learning signal combines answer consistency and reasoning quality to guide Solver improvement. Across five remote-sensing benchmarks, TerraEvo achieves the highest average accuracy among the evaluated general-purpose and domain-specific models, and ablation studies show the value of its key components.</p>
+  </div>
+</header>
+
+<section id="highlights">
+  <h2>Highlights</h2>
+  <p class="lead">A self-evolving recipe for EO VLMs that stays grounded, stays diverse and keeps what it already knows.</p>
+  <div class="grid">
+    <div class="card"><div class="stat">54.2%<small>average over five RS benchmarks, up from 51.7% for the Qwen3-VL-4B backbone (+2.5 points)</small></div></div>
+    <div class="card"><div class="stat">43.6%<small>on GeoBench-VLM, against 40.1% for EvoLMM and 40.3% for iReasoner on the same backbone</small></div></div>
+    <div class="card"><div class="stat">0.937<small>mean normalized skill entropy, against 0.727 for a generic Proposer without skill guidance</small></div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><span class="num">01</span><h3>Skill-targeted Socratic dialogue</h3><p>Follow-up questions are built from the Solver's own answer disagreement, and the best-reward turn is used for training.</p></div>
+    <div class="card"><span class="num">02</span><h3>Quality and diversity controls</h3><p>Content-based skill verification and question-validity checks reduce poorly grounded questions and narrow skill coverage.</p></div>
+    <div class="card"><span class="num">03</span><h3>Label-free Solver reward</h3><p>Soft answer agreement, trajectory agreement and chain-of-thought quality are combined into one learning signal.</p></div>
+    <div class="card"><span class="num">04</span><h3>Knowledge preservation</h3><p>Skill-adaptive KL regularization and skill-balanced replay help the model keep earlier skills.</p></div>
+  </div>
+</section>
+
+<section id="method">
+  <h2>Method</h2>
+  <p>A Proposer and a Solver share one VLM backbone with separate LoRA adapters. At each step TerraEvo samples an unlabeled image, picks the most under-represented skill, and runs a multi-turn dialogue. The question with the highest reward is selected, and its sampled Solver responses are scored and used for training.</p>
+  <figure>
+    <img src="assets/figures/framework.jpg" alt="TerraEvo framework: multi-turn Socratic dialogue between Proposer and Solver, skill balancing, quality supervision, Solver learning and knowledge preservation.">
+    <figcaption><b>Overview of TerraEvo.</b> The Proposer reward favors challenging, diverse and valid questions. The Solver is trained with a composite reward that combines answer agreement, trajectory agreement and reasoning quality. Skill-adaptive KL and skill-balanced replay support knowledge preservation.</figcaption>
+  </figure>
+</section>
+
+<section id="results">
+  <h2>Main results</h2>
+
+  <p class="tcap"><b>Table 1.</b> Zero-shot accuracy (%) on five remote-sensing VQA benchmarks. Average is the unweighted mean across benchmarks.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Model</th><th>GeoBench-VLM</th><th>RSHR-Bench</th><th>XLRS-Bench</th><th>MME-RealWorld-RS</th><th>LHRS-Bench</th><th>Average</th></tr></thead>
+    <tbody>
+      <tr class="group"><td colspan="7">Closed-source MLLMs</td></tr>
+      <tr><td>GPT-4o</td><td>41.1</td><td>53.9</td><td>44.5</td><td>49.7</td><td>66.9</td><td>51.2</td></tr>
+      <tr><td>GPT-5</td><td>42.7</td><td>54.5</td><td>43.2</td><td>54.2</td><td>74.2</td><td>53.8</td></tr>
+      <tr class="group"><td colspan="7">Open-source MLLMs</td></tr>
+      <tr><td>InternVL2.5-8B</td><td>37.7</td><td>54.2</td><td>46.4</td><td>47.2</td><td>61.4</td><td>49.4</td></tr>
+      <tr><td>InternVL3.5-8B</td><td>37.9</td><td>52.2</td><td>51.0</td><td>47.5</td><td>59.2</td><td>49.6</td></tr>
+      <tr><td>InternVL3-8B</td><td>40.4</td><td>49.1</td><td>45.0</td><td>50.9</td><td>61.9</td><td>49.5</td></tr>
+      <tr><td>LLaVA1.5-7B</td><td>29.5</td><td>28.4</td><td>26.5</td><td>22.2</td><td>42.1</td><td>29.7</td></tr>
+      <tr><td>LLaVA-OneVision-7B</td><td>36.5</td><td>48.0</td><td>43.9</td><td>49.2</td><td>63.0</td><td>48.1</td></tr>
+      <tr><td>Qwen2.5-VL-3B</td><td>36.4</td><td>47.4</td><td>42.1</td><td>30.5</td><td>61.3</td><td>43.5</td></tr>
+      <tr><td>Qwen2.5-VL-7B</td><td>41.7</td><td>49.7</td><td>45.8</td><td>39.7</td><td>58.9</td><td>47.2</td></tr>
+      <tr><td>Qwen3-VL-4B</td><td>39.3</td><td>54.2</td><td>49.6</td><td>51.2</td><td>64.1</td><td>51.7</td></tr>
+      <tr><td>Qwen3-VL-8B</td><td>42.2</td><td>53.8</td><td>50.1</td><td>57.1</td><td>62.4</td><td>53.1</td></tr>
+      <tr class="group"><td colspan="7">Domain-specific remote sensing MLLMs</td></tr>
+      <tr><td>GeoChat</td><td>19.5</td><td>29.6</td><td>26.6</td><td>27.9</td><td>31.1</td><td>26.9</td></tr>
+      <tr><td>EarthDial</td><td>32.3</td><td>45.8</td><td>39.7</td><td>26.6</td><td>51.3</td><td>39.1</td></tr>
+      <tr><td>VHM</td><td>33.7</td><td>29.5</td><td>26.4</td><td>22.9</td><td>45.1</td><td>31.5</td></tr>
+      <tr><td>GeoLLaVA-8K</td><td>29.7</td><td>46.1</td><td>51.4</td><td>28.0</td><td>36.8</td><td>38.4</td></tr>
+      <tr><td>ZoomEarth</td><td>31.4</td><td>42.4</td><td>30.9</td><td>38.2</td><td>47.4</td><td>38.1</td></tr>
+      <tr><td>Geoeyes</td><td>35.6</td><td>55.0</td><td>54.2</td><td>43.5</td><td>61.8</td><td>50.0</td></tr>
+      <tr><td>GeoVista</td><td>38.4</td><td>51.9</td><td>50.0</td><td>49.8</td><td>55.4</td><td>49.1</td></tr>
+      <tr class="group"><td colspan="7">Self-evolving</td></tr>
+      <tr class="ours"><td>TerraEvo (Ours, 4B)</td><td>43.6</td><td>55.0</td><td>50.4</td><td>55.9</td><td>66.1</td><td>54.2</td></tr>
+      <tr class="ours"><td>TerraEvo 8B (Ours)</td><td>43.7</td><td>54.5</td><td>51.4</td><td>58.7</td><td>64.8</td><td>54.6</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="tnote">TerraEvo raises the 4B backbone's average from 51.7% to 54.2% without extra human annotations or an external judge. The 8B model improves over its base on all five benchmarks. All accuracy results come from a single run with seed 42.</p>
+
+  </section>
+
+<section id="analysis">
+  <h2>Analysis</h2>
+
+  <h3>Skill guidance keeps questions diverse</h3>
+  <p>Without Proposer-side skill guidance, questions are dominated by counting and GeoBench-VLM accuracy drops from 43.6% to 41.8%. Across steps 400 to 3,000 the mean normalized skill entropy is 0.727 for the generic Proposer and 0.937 for TerraEvo.</p>
+  <figure>
+    <img src="assets/figures/skill_distribution.jpg" alt="Rolling-window skill share for a generic Proposer and for TerraEvo, and normalized skill entropy over training.">
+    <figcaption><b>Skill distribution and diversity.</b> (a) and (b) show skill proportions in a rolling window. (c) compares normalized skill entropy, where higher values mean more even coverage.</figcaption>
+  </figure>
+
+  <h3>Solver-conditioned follow-ups clarify the question</h3>
+  <p>With feedback from the Solver, each follow-up digs into the object or count that caused disagreement. Without it, questions drift to other objects and attributes, and the first ambiguity is never revisited.</p>
+  <figure>
+    <img src="assets/figures/socratic_spatial.jpg" alt="Spatial question example with and without Solver-conditioned follow-ups.">
+    <figcaption><b>Spatial relations.</b> With conditioning (left), the Proposer clarifies which parking area the question refers to and checks its position relative to the fields.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/figures/socratic_counting.jpg" alt="Counting question example with and without Solver-conditioned follow-ups.">
+    <figcaption><b>Counting.</b> With conditioning (left), follow-ups isolate where the disagreement comes from and reconcile the sub-counts into a corrected total.</figcaption>
+  </figure>
+</section>
+
+<section id="citation">
+  <h2>Citation</h2>
+  <p>If you find this work useful, please cite it as below.</p>
+  <div class="bib">
+    <button class="copy" type="button" id="copybtn" aria-label="Copy BibTeX">⧉ Copy</button>
+<pre id="bibtex">@inproceedings{fiaz2027terraevo,
+  title     = {TerraEvo: Skill-Guided Self-Evolution of Earth Observation Vision-Language Models},
+  author    = {Fiaz, Mustansar and Debary, Hiyam and Fraccaro, Paolo and Paudel, Danda and Khan, Fahad Shahbaz and Khan, Salman},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  TerraEvo project page. Figures and numbers are taken from the paper, accepted at ICLR 2027.
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('copybtn'), pre=document.getElementById('bibtex');
+  if(btn&&pre){btn.addEventListener('click',function(){
+    var t=pre.textContent;
+    function done(){btn.textContent='Copied';setTimeout(function(){btn.textContent='⧉ Copy'},1600)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done)}
+    else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
+      try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);done()}
+  })}
+  var links=[].slice.call(document.querySelectorAll('nav.top a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(a){a.classList.remove('active')});
+        var a=map[e.target.id];if(a)a.classList.add('active')}})},{rootMargin:'-30% 0px -60% 0px'});
+    Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+  }
+})();
+</script>
+</body>
+</html>
