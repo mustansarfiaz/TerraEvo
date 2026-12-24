@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="TerraEvo lets a Proposer and a Solver co-evolve from unlabeled Earth observation imagery, with no human annotation and no external judge.">
 <meta name="theme-color" content="#f3f7fc">
-<!-- TODO: after publishing, replace YOUR-ORG and YOUR-REPO with the real GitHub Pages address. -->
-<link rel="canonical" href="https://YOUR-ORG.github.io/YOUR-REPO/">
+<link rel="canonical" href="https://mustansarfiaz.github.io/TerraEvo/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://mustansarfiaz.github.io/TerraEvo/">
 <meta property="og:title" content="TerraEvo: Skill-Guided Self-Evolution of Earth Observation VLMs">
 <meta property="og:description" content="A Proposer and a Solver co-evolve from unlabeled Earth observation imagery without human annotation or an external judge.">
-<meta property="og:image" content="assets/IntroFigure.png">
+<meta property="og:image" content="https://mustansarfiaz.github.io/TerraEvo/assets/IntroFigure.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="assets/IntroFigure.png">
+<meta name="twitter:image" content="https://mustansarfiaz.github.io/TerraEvo/assets/IntroFigure.png">
 <meta name="twitter:image:alt" content="Comparison of existing self-evolving VLMs and TerraEvo">
 <style>
 :root{
@@ -128,11 +128,8 @@ footer{max-width:var(--max);margin:0 auto;padding:24px 20px 60px;color:var(--mut
   <p class="authors">Mustansar Fiaz<sup>1</sup>, Hiyam Debary<sup>1</sup>, Paolo Fraccaro<sup>1</sup>, Danda Paudel<sup>2</sup>, Fahad Shahbaz Khan<sup>3,4</sup>, Salman Khan<sup>3,5</sup></p>
   <p class="affil"><sup>1</sup>IBM Research &nbsp; <sup>2</sup>INSAIT &nbsp; <sup>3</sup>Mohamed bin Zayed University of Artificial Intelligence &nbsp; <sup>4</sup>Link&ouml;ping University &nbsp; <sup>5</sup>Australian National University</p>
   <span class="note-anon">Accepted at ICLR 2027</span>
-
-  <!-- TODO: replace each "soon" button with a real link when it is ready, for example:
-       <a class="btn" href="https://arxiv.org/abs/XXXX.XXXXX">Paper</a> -->
   <div class="links">
-    <span class="btn soon">Paper <small>coming soon</small></span>
+    <a class="btn" href="https://openreview.net/pdf?id=knpUsZ52xJ" target="_blank" rel="noopener">Paper</a>
     <span class="btn soon">Code <small>coming soon</small></span>
     <span class="btn soon">Data <small>coming soon</small></span>
     <span class="btn soon">Models <small>coming soon</small></span>
@@ -219,7 +216,7 @@ footer{max-width:var(--max);margin:0 auto;padding:24px 20px 60px;color:var(--mut
   <h3>Skill guidance keeps questions diverse</h3>
   <p>Without Proposer-side skill guidance, questions are dominated by counting and GeoBench-VLM accuracy drops from 43.6% to 41.8%. Across steps 400 to 3,000 the mean normalized skill entropy is 0.727 for the generic Proposer and 0.937 for TerraEvo.</p>
   <figure>
-    <img src="assets/skill_distribution.png" alt="Rolling-window skill share for a generic Proposer and for TerraEvo, and normalized skill entropy over training.">
+    <img src="assets/skill_distribution.jpg" alt="Rolling-window skill share for a generic Proposer and for TerraEvo, and normalized skill entropy over training.">
     <figcaption><b>Skill distribution and diversity.</b> (a) and (b) show skill proportions in a rolling window. (c) compares normalized skill entropy, where higher values mean more even coverage.</figcaption>
   </figure>
 
@@ -244,7 +241,8 @@ footer{max-width:var(--max);margin:0 auto;padding:24px 20px 60px;color:var(--mut
   title     = {TerraEvo: Skill-Guided Self-Evolution of Earth Observation Vision-Language Models},
   author    = {Fiaz, Mustansar and Debary, Hiyam and Fraccaro, Paolo and Paudel, Danda and Khan, Fahad Shahbaz and Khan, Salman},
   booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2027}
+  year      = {2027},
+  url       = {https://openreview.net/pdf?id=knpUsZ52xJ}
 }</pre>
   </div>
 </section>
